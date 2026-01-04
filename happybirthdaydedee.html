@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Lovee :3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* --- VARIABLE WARNA & SETTING --- */
+        :root {
+            --pastel-blue: #AEC6CF;
+            --pastel-yellow: #FDFD96;
+            --pastel-pink: #FFB7B2;
+            --pastel-green: #B5EAD7;
+            /* Line art TEBAL */
+            --dark-line: #333333; 
+            --border-width: 6px; 
+            --white: #FFFFFF;
+            --font-main: 'Fredoka One', cursive;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+            background-color: var(--pastel-blue);
+            color: var(--dark-line);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            /* Background Pattern Kucing */
+            background-image: url("bg.kucing.jpeg");
+        }
+
+        h1, h2, h3, p { margin: 0; letter-spacing: 1px; }
+        p { line-height: 1.6; }
+
+        /* Helper Classes */
+        .hidden { display: none !important; }
+        .page-section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+
+        /* Tombol & Elemen 'Empuk' */
+        .card {
+            background: var(--white);
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 25px;
+            box-shadow: 8px 8px 0px var(--dark-line);
+            padding: 30px;
+            transition: all 0.2s;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .btn {
+            background: var(--pastel-yellow);
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-family: var(--font-main);
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 5px 5px 0px var(--dark-line);
+            transition: all 0.2s;
+            margin: 15px;
+            color: var(--dark-line);
+        }
+
+        .btn:active, .btn:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px var(--dark-line);
+            background: var(--pastel-pink);
+        }
+
+        input[type=text] {
+            padding: 15px;
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            text-align: center;
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 20px;
+            outline: none;
+            margin-bottom: 20px;
+            width: 80%;
+            max-width: 300px;
+            background: var(--white);
+        }
+
+        /* --- PAGE 1: LOGIN --- */
+        #page-login { background: var(--pastel-pink); background-image: inherit; }
+        .login-box { background: var(--pastel-yellow); }
+
+        /* --- PAGE 2: LETTER & PHOTOS --- */
+        #page-letter { display: block; padding-top: 50px; padding-bottom: 50px; }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            align-items: start;
+            margin: 0 auto;
+        }
+
+        .photo-column {
+            display: flex; flex-direction: column; gap: 25px; align-items: center; margin-top: 40px;
+        }
+
+        .message-container {
+            background: var(--white);
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 30px;
+            padding: 40px;
+            min-height: 500px;
+            box-shadow: 10px 10px 0px var(--pastel-green);
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 35px 10px;
+            border: var(--border-width) solid var(--dark-line);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            width: 140px;
+            transition: transform 0.3s;
+            transform: rotate(var(--rotation)); 
+        }
+        
+        .polaroid img { width: 100%; height: 140px; object-fit: cover; border: 2px solid var(--dark-line); border-radius: 5px; }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 20; }
+
+        /* --- PAGE 3: QUIZ --- */
+        .quiz-card { background: var(--pastel-yellow); max-width: 600px; }
+
+        /* --- PAGE 4: SURPRISE & ILLUSTRATION --- */
+        #page-surprise { background-color: var(--pastel-green); background-image: inherit; }
+
+        .illustration-container {
+            margin-bottom: 30px;
+            max-width: 400px; /* Ukuran gambar diperbesar sedikit agar jelas */
+            width: 90%;
+        }
+
+        .illustration-container img {
+            width: 100%;
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 30px;
+            box-shadow: 10px 10px 0px var(--pastel-pink);
+            background: var(--white);
+        }
+
+        .final-message {
+            background: var(--white);
+            border: var(--border-width) solid var(--dark-line);
+            border-radius: 20px;
+            padding: 20px 30px;
+            box-shadow: 6px 6px 0px var(--dark-line);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* Animasi */
+        .animate-cute { animation: cuteMove 3s ease-in-out infinite alternate; }
+        @keyframes cuteMove { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-15px) rotate(2deg); } }
+
+        /* --- MUSIC PLAYER --- */
+        .music-player { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; align-items: center; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .photo-column { flex-direction: row; flex-wrap: wrap; justify-content: center; order: 2; margin-top: 20px; }
+            .message-container { order: 1; width: 90%; margin: auto; }
+            .polaroid { width: 100px; } .polaroid img { height: 100px; }
+            input[type=text] { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-player hidden" id="musicControl">
+        <button id="playBtn" class="btn" style="margin:0; padding: 8px 20px; font-size: 1rem;">🎵 Play Music</button>
+        <audio id="audio" loop>
+            <source src="cocomelon.mp3" type="audio/mpeg"> 
+        </audio>
+    </div>
+
+    <section id="page-login" class="page-section">
+        <div class="card login-box animate-cute"> 
+            <h2 style="margin-bottom: 20px;">Security Check!</h2>
+            <p style="margin-bottom: 25px;">Ups, halaman ini dikunci. Masukkan PIN!:</p>
+            <input type="text" id="pinInput" placeholder="____" maxlength="4">
+            <br>
+            <button class="btn" onclick="checkPin()">Unlock my heart</button>
+            <p id="pinError" style="color: #d9534f; display: none; margin-top: 10px;">HAHHH SALAH SAYANG :(</p>
+        </div>
+    </section>
+
+    <section id="page-letter" class="page-section hidden">
+        <div class="content-grid">
+            <div class="photo-column">
+                 <div class="polaroid" style="--rotation: -5deg;"><img src="rosblok.jpeg"></div>
+                <div class="polaroid" style="--rotation: -3deg;"><img src="roblox1.jpeg"></div>
+                <div class="polaroid" style="--rotation: 6deg;"><img src="roblox7.png"></div>
+            </div>
+
+            <div class="message-container">
+                <h1 style="text-align: center; font-size: 2.5rem; color: var(--pastel-blue); margin-bottom: 30px;">My Dearest...</h1>
+                <div style="font-size: 1.2rem; text-align: justify;">
+                    <p>YEAY HAPPY BIRTHDAYYYYY DEDEEE ♥️!</p>
+                    <p>FINALLYYYY YOUR DAY IS HERE!!! i hope you know how special you are, not just today but every single day. semoga di usia baru dede yang sedikit besar ini dede selalu diberi kesehatan, ketenangan, dan banyak alasan buat senyum dan cekikikan (ups... sama aku tuh). you deserve all the good things in this world, truly.</p>
+                    <br>
+                    <p>thank you for being you, for being this kind, strong, soft, and beautiful person. i'm SO PROUD of you, for everything you've been through and everything you're still trying to become. life hasn’t always been easy on you, i know that, but LOOK AT YOU NOW, YOU’RE STILL HERE AND STILL TRYING, AND THAT'S AMAZING.
+
+i'm really grateful to have you in my life. thank you for staying, for loving me, for choosing me even on the days when things feel heavy. please remember this always: YOU ARE LOVED, YOU ARE ENOUGH, AND YOU MATTER SO MUCH.
+
+dan... sekali lagi, maaf ya hari ini sedikit banget kita ngobrolnya, i wasn't ignoring you at all, i was just quietly working on this for you.... huft aku sedang berusaha sekeren dede, meskipun hasilnya sesimpel ini tapi percayalah aku ga napas buatnya.</p>
+                    <br>
+                    <p>semoga semua doa baik pelan-pelan datang ke dede, semoga langkah dede selalu dimudahkan, and may this new year of your life be filled with peace, growth, and soft happiness. whatever happens, i'll be here cheering for you, supporting you, and loving you in my own noisy way..</p>
+                    <br>
+                    <p>oh iya ini buatnya dibantuin, terima kasih kepada gemini dan gpt yang udah membantu dan mumetin aku.
+
+I LOVE YOU SO SO MUCH BABYYY.
+
+HAPPY BIRTHDAY ONCE AGAIN! please stay with me ya, today, tomorrow, and all the days after</p>
+                    <br>
+                    <p style="text-align: center; font-weight: bold;">Love,<br>el.</p>
+                </div>
+            </div>
+
+            <div class="photo-column">
+                 <div class="polaroid" style="--rotation: 4deg;"><img src="roblox2.jpeg"></div>
+                <div class="polaroid" style="--rotation: -6deg;"><img src="roblox3.jpeg"></div>
+                <div class="polaroid" style="--rotation: 7deg;"><img src="roblox4.jpeg"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center;">
+             <p style="margin-bottom: 10px; font-size: 1.1rem;">UDAH SELESAI BACANYA? LAGI GA.... OKE, LAGI DIKIT</p>
+             <button class="btn" style="background: var(--pastel-pink);" onclick="showPage('page-quiz')">Go to The Final Step! ▶</button>
+        </div>
+    </section>
+
+    <section id="page-quiz" class="page-section hidden">
+        <div class="card quiz-card">
+            <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Satu Langkah Lagi.....</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">jawab sejujur jujurnya jujur seumur hidup kamu sebelum terlambat:</p>
+            
+            <h3 style="margin-bottom: 30px; color: var(--pastel-blue);">Are you willing to love me 19,000 times more after your 19th birthday?</h3>
+            
+            <div>
+                <button class="btn" onclick="celebrate()">YES, I DO!</button>
+                <button class="btn" id="noBtn" style="background: #ccc;" onclick="fail()">No (please jangan nakal)</button>
+            </div>
+            <p id="quizError" style="color: #d9534f; display: none; margin-top: 15px;"></p>
+        </div>
+    </section>
+
+    <section id="page-surprise" class="page-section hidden">
+        <div class="illustration-container animate-cute">
+            <img src="KUE.png" alt="KUE.png">
+        </div>
+
+        <div class="final-message">
+            <h1 style="font-size: 2.8rem; color: var(--pastel-pink); margin-bottom: 15px;">BERHASIL!</h1>
+            <p style="font-size: 1.3rem; margin-bottom: 20px;">
+                yeay! selucu itu pacarku.
+            </p>
+            <p style="font-size: 1.1rem; color: #555;">
+                terima kasih banyak ya udah mau buka web ini, baca suratnya, dan main sama aku seratus detik<br><br>
+                <b>i love you so much moreee! ❤️</b>
+            </p>
+            <br>
+            <button class="btn" onclick="alert('selamat!!! seribu lima ratus juta peluk telah berhasil terkirim ke makassar, happy birthday sayaang')">need a hug?</button>
+        </div>
+    </section>
+
+    <script>
+        // --- NAVIGASI HALAMAN ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.add('hidden');
+                // Khusus page letter harus display block kalau tidak hidden, yg lain flex
+                if(page.id === 'page-letter') { page.style.display = 'none'; }
+            });
+
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.remove('hidden');
+            
+            if(pageId === 'page-letter') {
+                targetPage.style.display = 'block'; // Reset display block khusus page letter
+            } else {
+                targetPage.style.display = 'flex'; // Reset display flex untuk page lainnya
+            }
+            
+            window.scrollTo(0,0);
+        }
+
+        // --- LOGIKA LOGIN PIN ---
+        function checkPin() {
+            const pin = document.getElementById('pinInput').value;
+            const errorMsg = document.getElementById('pinError');
+            if (pin === "0501") {
+                errorMsg.style.display = 'none';
+                showPage('page-letter');
+                document.getElementById('musicControl').classList.remove('hidden');
+                tryPlayMusic();
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('pinInput').value = '';
+            }
+        }
+        document.getElementById("pinInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") { event.preventDefault(); checkPin(); }
+        });
+
+        // --- LOGIKA AUDIO ---
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
+
+        function tryPlayMusic() {
+             audio.play().then(() => {
+                isPlaying = true; playBtn.innerText = "⏸ Pause Music";
+            }).catch(error => { console.log("Autoplay blocked"); });
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) { audio.pause(); playBtn.innerText = "🎵 Play Music"; } 
+            else { audio.play(); playBtn.innerText = "⏸ Pause Music"; }
+            isPlaying = !isPlaying;
+        });
+
+        // --- LOGIKA KUIS & CELEBRATE ---
+        function fail() {
+            const noBtn = document.getElementById('noBtn');
+            const errorMsg = document.getElementById('quizError');
+            noBtn.style.transform = "scale(0.9)";
+            noBtn.innerText = "kan dibilang jangan???";
+            errorMsg.innerText = "tombol rusak, coba pencet yang satunya :P";
+            errorMsg.style.display = "block";
+        }
+
+        function celebrate() {
+            document.getElementById('quizError').style.display = "none";
+            
+            // 1. Pindah ke Halaman Surprise
+            showPage('page-surprise');
+
+            // 2. Confetti BOOM!
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            var random = function(min, max) { return Math.random() * (max - min) + min; };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
